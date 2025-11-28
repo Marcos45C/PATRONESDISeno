@@ -1,0 +1,56 @@
+El Ejercicio 1 del Trabajo Práctico N° 8 (TP-Nro-08) solicita el diseño de una solución para la **gestión del ciclo de vida de una compra** a través de un sitio web, la cual transita por diferentes estados hasta que puede ser enviada al cliente. Este tipo de problema, donde el comportamiento de un objeto cambia según su estado interno y existen transiciones definidas y a menudo restrictivas, se resuelve idealmente utilizando el **Patrón de Diseño State (Estado)**.
+
+### Ejercicio 1: Diseño basado en el Patrón State
+
+El **Patrón State** permite que un objeto altere su comportamiento cada vez que se modifique su estado interno.
+Esto evita la complejidad extrema en el código que intenta administrar diferentes comportamientos mediante grandes condicionales o variables de estado.
+
+#### 1. Identificación de los Estados y el Contexto
+
+La compra (el objeto central o **Contexto**) debe transitar por los siguientes estados definidos:
+
+| Etapa de la Compra | Responsabilidades/Acciones | Patrón State Componente |
+| :--- | :--- | :--- |
+| Inicial | Permitir agregar productos y establecer la forma de pago. | `ConcreteState` |
+| Verificación de Pago | Verificar si la forma de pago elegida es viable. | `ConcreteState` |
+| Verificación de Productos | Verificar si los productos seleccionados realmente se encuentran en *stock* para luego proceder al envío. | `ConcreteState` |
+| Enviada | Tomada por el departamento de correspondencia y enviada al cliente. | `ConcreteState` |
+| Cancelada | El cliente puede cancelar la compra si esta no se ha enviado. | `ConcreteState` |
+
+#### 2. Estructura del Patrón State
+
+La solución de diseño se modelaría con los siguientes elementos:
+
+1.  **Contexto (Context):** La clase principal que maneja la compra (ej. `Compra` o `Pedido`). Esta clase define la interfaz con el cliente
+y mantiene una instancia del estado concreto (`state`) que define su estado actual. La clase `Compra` delegaría todas las peticiones de acción (como `intentarPagar()`, `cancelar()`, `procesarEnvio()`)
+a su objeto de estado actual.
+2.  **Estado (State):** Una interfaz o clase abstracta (ej. `EstadoCompra`) que declara una interfaz común para el encapsulamiento de las responsabilidades asociadas con un estado particular del Contexto.
+3.  **Estados Concretos (ConcreteState):** Subclases de `EstadoCompra` que implementan el comportamiento o responsabilidad de la `Compra` en ese estado específico. Por ejemplo: `Inicial`, `VerificandoPago`,
+`VerificandoProductos`, `Enviada`, `Cancelada`.
+
+La ventaja de este patrón es que las responsabilidades de los estados específicos se localizan fácilmente en las clases que corresponden a cada estado, facilitando el desarrollo y mantenimiento.
+Permite a la `Compra` cambiar su comportamiento simplemente cambiando la instancia de la clase de estado que posee.
+
+---
+
+### 1.a) Gestión de las Transiciones de los Estados
+
+La pregunta es: **¿Las transiciones de los estados, en el diseño que ha generado, dónde podrán ser gestionados? Justifique su decisión**.
+
+Según el Patrón State, **tanto el objeto Contexto (la Compra) como los objetos ConcreteState (los estados específicos) pueden decidir el cambio de estado**.
+
+*   **Opción 1: Gestionadas por los Estados Concretos (`ConcreteState`)**
+    *   En este enfoque, cada estado concreto contiene la lógica para decidir a qué estado debe pasar la compra después de que se ejecuta una acción.
+    *   **Ventaja y Justificación:** Este método **localiza explícitamente la responsabilidad de la transición** junto con la lógica del comportamiento específico de ese estado. Por ejemplo, el método
+    `verificarPago()` dentro de la clase `VerificandoPago` sabría que si el pago es exitoso, la transición es a `VerificandoProductos`, y si falla, la compra debe **volver al estado inicial**.
+    Esto hace que los cambios de estado sean explícitos y facilita la ampliación de estados.
+
+*   **Opción 2: Gestionadas por el Contexto (`Compra`)**
+    *   En este enfoque, la acción en el estado concreto devuelve un resultado, y es la clase `Compra` quien, basándose en ese resultado, decide cuál será el próximo objeto `EstadoCompra` a asignar.
+
+Dada la complejidad de las reglas de negocio (ej. la posibilidad de **volver una compra al estado inicial** si falla alguna verificación), delegar la transición a los objetos de estado (Opción 1) es
+una implementación robusta del Patrón State, ya que permite que la lógica de cambio de estado esté contenida dentro de la lógica del estado mismo, manteniendo la **clase `Compra` (Contexto) limpia y
+ centrada en su interfaz pública**. La clase de estado utiliza la referencia al Contexto (`Compra`) para cambiar el estado de este último.
+
+Por lo tanto, la justificación es que **la gestión puede ser manejada por las clases de estado concretas**, ya que el patrón State permite que los objetos `ConcreteState` decidan el cambio de estado.
+Esto centraliza la lógica de transición específica de cada etapa de la compra, incluyendo el requerimiento de revertir la compra al estado inicial si la verificación detecta que no puede continuar.
