@@ -1,4 +1,4 @@
-package ParcialMal.ejer1;
+package PatronBuilder.ParcialMal.ejer1;
 
 public class Cargar {
     private final boolean word;

@@ -1,4 +1,4 @@
-package ParcialMal.ejer2;
+package PatronBuilder.ParcialMal.ejer2;
 
 public class Transporte {
     private final int distancia;          // Requerido

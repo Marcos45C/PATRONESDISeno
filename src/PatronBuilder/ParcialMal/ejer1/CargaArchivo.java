@@ -1,4 +1,4 @@
-package ParcialMal.ejer1;
+package PatronBuilder.ParcialMal.ejer1;
 
 public class CargaArchivo {
     public static void main(String[] args) {
