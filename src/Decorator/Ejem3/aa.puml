@@ -1,0 +1,41 @@
+@startuml
+class Decorator.Ejem3.AltaResolucionDecorator {
++ void imprimir()
+}
+
+interface Decorator.Ejem3.Documento {
++ void imprimir()
+}
+
+class Decorator.Ejem3.Cliente {
++ {static} void main(String[])
+}
+
+class Decorator.Ejem3.MarcaAguaDecorator {
++ void imprimir()
+}
+
+class Decorator.Ejem3.NumeracionDecorator {
++ void imprimir()
+}
+
+class Decorator.Ejem3.DocumentoBase {
+- String contenido
++ void imprimir()
+}
+
+
+abstract class Decorator.Ejem3.DocumentoDecorator {
+# Documento componente
++ void imprimir()
+}
+
+
+
+
+Decorator.Ejem3.DocumentoDecorator <|-- Decorator.Ejem3.AltaResolucionDecorator
+Decorator.Ejem3.DocumentoDecorator <|-- Decorator.Ejem3.MarcaAguaDecorator
+Decorator.Ejem3.DocumentoDecorator <|-- Decorator.Ejem3.NumeracionDecorator
+Decorator.Ejem3.Documento <|.. Decorator.Ejem3.DocumentoBase
+Decorator.Ejem3.Documento <|.. Decorator.Ejem3.DocumentoDecorator
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+class Strategy.Ejer5.DescClienteVip {
++ double calcularDescuento(double)
+}
+
+class Strategy.Ejer5.DescCantidad {
++ double calcularDescuento(double)
+}
+
+interface Strategy.Ejer5.EstrategiaDescuento {
+~ double calcularDescuento(double)
+}
+
+class Strategy.Ejer5.MainDescuentos {
++ {static} void main(String[])
+}
+
+class Strategy.Ejer5.DescPorcentualFijo {
++ double calcularDescuento(double)
+}
+
+class Strategy.Ejer5.CalculadoraDescuento {
+- EstrategiaDescuento estrategia
++ void setEstrategia(EstrategiaDescuento)
++ double calcular(double)
+}
+
+
+
+
+Strategy.Ejer5.EstrategiaDescuento <|.. Strategy.Ejer5.DescClienteVip
+Strategy.Ejer5.EstrategiaDescuento <|.. Strategy.Ejer5.DescCantidad
+Strategy.Ejer5.EstrategiaDescuento <|.. Strategy.Ejer5.DescPorcentualFijo
+@enduml

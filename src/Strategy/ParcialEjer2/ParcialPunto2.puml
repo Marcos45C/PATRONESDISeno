@@ -1,0 +1,47 @@
+@startuml
+class Strategy.ParcialEjer2.EnvioTerrestreStrategy {
++ double calcularCosto(double,double)
+}
+
+class Strategy.ParcialEjer2.CalculadorDeEnvios {
+- CostoEnvioStrategy strategy
++ void setStrategy(CostoEnvioStrategy)
++ double calcularCosto(double,double)
+}
+
+
+class Strategy.ParcialEjer2.EnvioAereoStrategy {
+- {static} double TASA_FIJA_DESPEGUE
++ double calcularCosto(double,double)
+}
+
+
+class Strategy.ParcialEjer2.EnvioMaritimoStrategy {
+- {static} double COSTO_FIJO_CONTENEDOR
++ double calcularCosto(double,double)
+}
+
+
+interface Strategy.ParcialEjer2.CostoEnvioStrategy {
+~ double calcularCosto(double,double)
+}
+
+class Strategy.ParcialEjer2.DemoGlobalLogic {
++ {static} void main(String[])
+}
+
+class Strategy.ParcialEjer2.Paquete {
+- double pesoKg
+- double distanciaKm
++ double getPesoKg()
++ double getDistanciaKm()
++ String toString()
+}
+
+
+
+
+Strategy.ParcialEjer2.CostoEnvioStrategy <|.. Strategy.ParcialEjer2.EnvioTerrestreStrategy
+Strategy.ParcialEjer2.CostoEnvioStrategy <|.. Strategy.ParcialEjer2.EnvioAereoStrategy
+Strategy.ParcialEjer2.CostoEnvioStrategy <|.. Strategy.ParcialEjer2.EnvioMaritimoStrategy
+@enduml
